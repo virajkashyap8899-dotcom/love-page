@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For My Cutie 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #fccb90);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .card {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 350px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background-color: #666;
+      color: white;
+      position: fixed;
+    }
+
+    #response {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #d6336c;
+      min-height: 30px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1 id="question">I love you a lot my cutie 🥰 Do you love me too?? 🤭</h1>
+  <button class="yes" onclick="sayYes()">Yes 😘</button>
+  <div id="response"></div>
+</div>
+
+<button class="no" ontouchstart="runAway()" onmouseover="runAway()">No 🙈</button>
+
+<script>
+  const messages = [
+    "No?? 😭 My heart can't take that!",
+    "Are you sure? Try again cutie 🥺",
+    "That button seems shy today 🙈",
+    "Hehe you can’t press that 😜",
+    "Nice try, but I only accept YES 💖",
+    "Aww don’t break my heart 💔",
+    "The universe says YES only 🌍✨"
+  ];
+
+  function sayYes() {
+    document.getElementById("question").innerText = "YAYYYY!! 🥹💖 I knew it!!";
+    document.getElementById("response").innerText = "You just made me the happiest person alive 😍";
+    document.querySelector(".no").style.display = "none";
+    spawnHearts();
+  }
+
+  function runAway() {
+    const btn = document.querySelector(".no");
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    const msg = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById("response").innerText = msg;
+  }
+
+  function spawnHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
